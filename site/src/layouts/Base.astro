@@ -1,0 +1,69 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/site.css';
+import '../styles/vidro.css';
+import '../styles/efeitos.css';
+import { empresa, integracoes } from '../data/config';
+
+interface Props { titulo: string; descricao: string }
+const { titulo, descricao } = Astro.props;
+const canonico = new URL(Astro.url.pathname, Astro.site).href;
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'InsuranceAgency',
+  name: empresa.nome,
+  legalName: empresa.razaoSocial,
+  url: Astro.site?.href,
+  telephone: '+557332917513',
+  email: empresa.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Av. Almirante Barroso, 121',
+    addressLocality: 'Teixeira de Freitas',
+    addressRegion: 'BA',
+    addressCountry: 'BR',
+  },
+  areaServed: 'BR',
+  sameAs: [empresa.instagram],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    <meta name="theme-color" content="#07140d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={empresa.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(dadosEstruturados)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {integracoes.gtm && (
+      <script is:inline define:vars={{ id: integracoes.gtm }}>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+        document.head.appendChild(s);
+      </script>
+    )}
+  </head>
+  <body data-webhook={integracoes.webhook} data-whats={empresa.whatsapp.numero}>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <slot />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
