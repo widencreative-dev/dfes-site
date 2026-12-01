@@ -3,6 +3,8 @@
 Objetivo: substituir https://dfesdobrasil.com.br/ por um site mais moderno e premium.
 Referência aprovada pelo usuário: https://widencreative.com/
 
+Repositório: https://github.com/widencreative-dev/dfes-site (privado, conta widencreative-dev, branch main). Criado em 01/12/2026.
+
 ## Arquivos
 - `docs/analise-site-atual.md`: dados da empresa, divergências, produtos, formulários e problemas
 - `docs/conteudo-site-atual.md`: texto de todas as páginas
