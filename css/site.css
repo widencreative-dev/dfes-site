@@ -155,7 +155,7 @@ em { font-style: normal; color: var(--verde-claro); }
 .passos li p { max-width: 320px; margin: 12px 0 0; color: var(--nevoa); }
 
 /* Sobre */
-.sobre { padding-block: var(--sec) 0; }
+.sobre { padding-block: var(--sec) calc(var(--sec) / 2); }
 .sobre-grade { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(32px, 6vw, 88px); }
 .sobre-foto { position: relative; margin: 0; }
 .sobre-foto img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 66% 50%; border-radius: var(--raio); }
@@ -208,7 +208,7 @@ em { font-style: normal; color: var(--verde-claro); }
 .ajuda a svg { display: inline-block; width: 18px; height: 18px; margin-left: 4px; vertical-align: -3px; }
 
 /* Dúvidas */
-.duvidas { padding-block: 0 var(--sec); }
+.duvidas { padding-block: calc(var(--sec) / 2) var(--sec); }
 .duvidas-grade { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: start; }
 details { border-bottom: 1px solid var(--linha); }
 details:first-child { border-top: 1px solid var(--linha); }
@@ -224,7 +224,7 @@ details p { max-width: 620px; margin: -6px 0 24px; color: var(--tinta-2); }
 .divisor::after { content: ''; position: absolute; left: 50%; top: 0; width: 11px; height: 10px; translate: -50% 0; background: var(--verde); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .depoimentos > .divisor { top: calc(var(--sec) / 2 - 5px); }
 .duvidas { position: relative; }
-.duvidas > .divisor { top: calc(var(--sec) / -2 - 5px); }
+.duvidas > .divisor { top: -5px; }
 
 /* Rodapé */
 .rodape { padding-top: clamp(56px, 6.5vw, 92px); }
