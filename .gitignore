@@ -1,4 +1,7 @@
 .DS_Store
-node_modules/
-dist/
-.astro/
+
+# Ficam só no computador: o repositório é clonado direto na public_html
+/PROJETO.md
+/docs/
+/site/
+/site-atual/
