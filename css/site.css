@@ -58,7 +58,7 @@ em { font-style: normal; color: var(--verde-claro); }
 .topo-linha { display: flex; align-items: center; justify-content: space-between; height: 80px; }
 .topo-linha > a { text-decoration: none; }
 .logo { display: inline-flex; align-items: center; gap: 12px; }
-.logo svg { width: 42px; }
+.logo img { width: 42px; }
 .logo-texto { display: grid; font-family: var(--titulo); line-height: 1; }
 .logo-texto strong { font-size: 25px; font-weight: 800; letter-spacing: .01em; }
 .logo-texto small { margin-top: 3px; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--verde-claro); }
@@ -235,7 +235,7 @@ details p { max-width: 620px; margin: -6px 0 24px; color: var(--tinta-2); }
 .rodape-chamada .botao svg { width: 26px; height: 26px; }
 /* Rodapé compacto */
 .rodape-grade { display: grid; grid-template-columns: 1fr 1.7fr; gap: 32px; padding-block: 32px; border-top: 1px solid var(--linha-noite); }
-.rodape-grade .logo svg { width: 34px; }
+.rodape-grade .logo img { width: 34px; }
 .rodape-grade .logo-texto strong { font-size: 21px; }
 .rodape-grade p { max-width: 300px; margin: 12px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--nevoa); }
 .rodape-grade ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 0 36px; }
