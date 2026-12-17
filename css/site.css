@@ -157,8 +157,16 @@ em { font-style: normal; color: var(--verde-claro); }
 /* Sobre */
 .sobre { padding-block: var(--sec) calc(var(--sec) / 2); }
 .sobre-grade { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(32px, 6vw, 88px); }
-.sobre-foto { position: relative; margin: 0; }
-.sobre-foto img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 66% 50%; border-radius: var(--raio); }
+.sobre-foto { position: relative; min-width: 0; margin: 0; }
+.sobre-trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--raio); }
+.sobre-trilho::-webkit-scrollbar { display: none; }
+.sobre-trilho img { flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 50% 35%; scroll-snap-align: start; }
+.sobre-seta { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .85); color: #0c1a12; font-size: 28px; line-height: 1; cursor: pointer; }
+.sobre-seta.anterior { left: 14px; }
+.sobre-seta.proxima { right: 14px; }
+.sobre-pontos { position: absolute; bottom: 14px; left: 50%; translate: -50%; display: flex; gap: 8px; padding: 8px 10px; border-radius: 99px; background: rgb(0 0 0 / .35); }
+.sobre-pontos i { width: 8px; height: 8px; border-radius: 50%; background: rgb(255 255 255 / .5); }
+.sobre-pontos i.ativo { background: #fff; }
 .sobre-texto > p:not(.rotulo) { margin: 24px 0; font-size: 19px; color: var(--tinta-2); }
 .sobre-lista { margin-bottom: 36px; }
 .sobre-lista li { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--linha); }

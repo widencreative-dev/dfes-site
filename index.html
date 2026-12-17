@@ -33,9 +33,10 @@
         "email": "negociosicec@gmail.com",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Av. Almirante Barroso, 121",
-          "addressLocality": "Teixeira de Freitas",
-          "addressRegion": "BA",
+          "streetAddress": "Avenida Vila Velha, 45 - Centro",
+          "addressLocality": "Pedro Canário",
+          "addressRegion": "ES",
+          "postalCode": "29970-000",
           "addressCountry": "BR"
         },
         "areaServed": "BR",
@@ -46,7 +47,7 @@
       document.documentElement.classList.add("js");
     </script>
     <link rel="stylesheet" href="css/fontes.css" />
-    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/site.css?v=2" />
     <link rel="stylesheet" href="css/vidro.css" />
     <link rel="stylesheet" href="css/efeitos.css" />
     <!-- Meta Pixel -->
@@ -795,17 +796,52 @@
       </section>
       <section class="sobre claro" id="sobre">
         <div class="conter sobre-grade">
-          <figure class="sobre-foto">
-            <img
-              src="img/escritorio.webp"
-              srcset="img/escritorio-480.webp 480w, img/escritorio-800.webp 800w, img/escritorio-1200.webp 1200w"
-              alt="Ilustração de um escritório com a marca DFES do Brasil"
+          <figure class="sobre-foto" aria-roledescription="carrossel" aria-label="Fotos da DFES">
+            <div class="sobre-trilho" tabindex="0">
+            <img style="object-position: 50% 20%"
+              src="img/fachada-800.webp"
+              srcset="img/fachada-480.webp 480w, img/fachada-800.webp 800w, img/fachada-1200.webp 1200w"
+              alt="Fachada da DFES do Brasil na Avenida Vila Velha, 45, em Pedro Canário"
               sizes="(max-width: 900px) 100vw, 50vw"
               loading="lazy"
               decoding="async"
-              width="1536"
-              height="976"
+              width="1200"
+              height="1600"
             />
+            <img
+              src="img/atendimento-800.webp"
+              srcset="img/atendimento-480.webp 480w, img/atendimento-800.webp 800w, img/atendimento-1200.webp 1200w"
+              alt="Consultora da DFES atendendo uma cliente, com o painel da equipe ao fundo"
+              sizes="(max-width: 900px) 100vw, 50vw"
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1600"
+            />
+            <img
+              src="img/atendimento-mesa-800.webp"
+              srcset="img/atendimento-mesa-480.webp 480w, img/atendimento-mesa-800.webp 800w, img/atendimento-mesa-1200.webp 1200w"
+              alt="Consultora da DFES em atendimento, com a marca na parede"
+              sizes="(max-width: 900px) 100vw, 50vw"
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1600"
+            />
+            <img
+              src="img/escritorio-800.webp"
+              srcset="img/escritorio-480.webp 480w, img/escritorio-800.webp 800w, img/escritorio-1200.webp 1200w"
+              alt="Escritório da DFES do Brasil, com mesas de atendimento"
+              sizes="(max-width: 900px) 100vw, 50vw"
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="1600"
+            />
+            </div>
+            <button type="button" class="sobre-seta anterior" aria-label="Foto anterior">&#8249;</button>
+            <button type="button" class="sobre-seta proxima" aria-label="Próxima foto">&#8250;</button>
+            <div class="sobre-pontos" aria-hidden="true"><i class="ativo"></i><i></i><i></i><i></i></div>
           </figure>
           <div class="sobre-texto">
             <p class="rotulo">Sobre a DFES</p>
@@ -922,24 +958,32 @@
             </details>
             <details name="faq">
               <summary>Posso contratar tudo online?</summary>
-              <p>Grande parte dos nossos serviços pode ser contratada online, com acompanhamento da equipe em todas as etapas.</p>
+              <p>Todos os nossos produtos e serviços podem ser contratados online, com acompanhamento da equipe em todas as etapas.</p>
             </details>
             <details name="faq">
               <summary>Como funciona a cotação?</summary>
               <p>
-                Você envia seus dados pelo formulário ou chama no WhatsApp. A equipe entende a sua necessidade e apresenta uma proposta
-                personalizada, sem compromisso.
+                Você envia seus dados pelo formulário ou chama no WhatsApp. Uma pessoa da nossa equipe te atende, entende a sua necessidade e
+                apresenta uma proposta personalizada, sem compromisso.
               </p>
             </details>
             <details name="faq">
               <summary>A corretora é registrada na SUSEP?</summary>
-              <p>Sim. O número de registro está no rodapé e na seção Sobre.</p>
+              <p>Sim. A corretora é registrada e possui profissional devidamente habilitado e com SUSEP ativa.</p>
             </details>
             <details name="faq">
-              <summary>Qual a diferença entre seguro e consórcio?</summary>
+              <summary>Por que fazer seguro?</summary>
               <p>
-                O seguro protege contra imprevistos, como danos, perdas ou roubo. O consórcio é uma forma planejada de adquirir bens ou
-                serviços sem juros de financiamento, com taxa de administração.
+                O seguro serve, basicamente, para proteger e blindar seu patrimônio: troca um risco financeiro grande e imprevisível (que
+                você dificilmente pagaria sozinho de uma vez) por um custo mensal menor e previsível.
+              </p>
+            </details>
+            <details name="faq">
+              <summary>Por que fazer um consórcio?</summary>
+              <p>
+                Um consórcio vale a pena e fará parte da realização de sonhos, desejos e conquistas, principalmente para planejar a compra de
+                um bem ou serviço sem pagar juros, trocando o custo financeiro do financiamento por uma taxa de administração diluída e pela
+                paciência de aguardar a contemplação.
               </p>
             </details>
           </div>
@@ -1062,7 +1106,7 @@
                 <path d="M12 21s7-5.7 7-11.5a7 7 0 0 0-14 0C5 15.300 12 21 12 21Z" />
                 <circle cx="12" cy="9.5" r="2.500" />
               </svg>
-              Av. Almirante Barroso, 121 · Teixeira de Freitas/BA</span
+              Avenida Vila Velha, 45 - Centro - Pedro Canário/ES - CEP 29.970-000</span
             >
           </li>
         </ul>
@@ -1097,6 +1141,6 @@
         /></svg
     ></a>
     <script src="js/efeitos.js" defer></script>
-    <script src="js/site.js" defer></script>
+    <script src="js/site.js?v=4" defer></script>
   </body>
 </html>

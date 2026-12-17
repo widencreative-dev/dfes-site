@@ -213,3 +213,59 @@
     }
   });
 })();
+
+// Carrossel de fotos da seção Sobre, sem fim: a foto atual fica sempre na posição 1
+(() => {
+  const caixa = document.querySelector(".sobre-foto");
+  if (!caixa) return;
+  const trilho = caixa.querySelector(".sobre-trilho");
+  const pontos = caixa.querySelectorAll(".sobre-pontos i");
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const posicao = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+  const centralizar = () => (trilho.scrollLeft = trilho.clientWidth);
+
+  [...trilho.children].forEach((foto, i) => (foto.dataset.n = i));
+  trilho.prepend(trilho.lastElementChild);
+  centralizar();
+
+  // Depois que o movimento para, passa as fotos de uma ponta para a outra sem o visitante ver
+  const ajustar = () => {
+    let passos = posicao() - 1;
+    if (!passos) return;
+    for (; passos > 0; passos--) trilho.append(trilho.firstElementChild);
+    for (; passos < 0; passos++) trilho.prepend(trilho.lastElementChild);
+    centralizar();
+  };
+  const ir = (passo) => {
+    ajustar();
+    trilho.scrollTo({ left: (1 + passo) * trilho.clientWidth, behavior: calmo ? "auto" : "smooth" });
+  };
+
+  let relogio, parada;
+  const reiniciar = () => {
+    clearInterval(relogio);
+    if (!calmo)
+      relogio = setInterval(() => {
+        if (!caixa.matches(":hover") && !document.hidden) ir(1);
+      }, 4500);
+  };
+  const clicar = (passo) => () => {
+    ir(passo);
+    reiniciar();
+  };
+  caixa.querySelector(".anterior").addEventListener("click", clicar(-1));
+  caixa.querySelector(".proxima").addEventListener("click", clicar(1));
+  trilho.addEventListener("pointerdown", reiniciar);
+  trilho.addEventListener(
+    "scroll",
+    () => {
+      const n = Number(trilho.children[posicao()]?.dataset.n);
+      pontos.forEach((p, i) => p.classList.toggle("ativo", i === n));
+      clearTimeout(parada);
+      parada = setTimeout(ajustar, 140);
+    },
+    { passive: true },
+  );
+  addEventListener("resize", centralizar);
+  reiniciar();
+})();
